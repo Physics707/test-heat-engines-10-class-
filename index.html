@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Тепловые двигатели — тест 10 класс</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #020617;
+            --bg-card: rgba(15, 23, 42, 0.96);
+            --accent: #22d3ee;
+            --accent-soft: rgba(56, 189, 248, 0.2);
+            --accent-strong: rgba(56, 189, 248, 0.8);
+            --danger: #f97373;
+            --text-main: #e5f2ff;
+            --text-muted: #9ca3af;
+            --border-soft: rgba(148, 163, 184, 0.4);
+            --shadow-neon: 0 0 18px rgba(56, 189, 248, 0.7);
+            --radius-xl: 1.4rem;
+            --transition-fast: 0.2s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #010414 100%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 720px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-soft);
+            box-shadow:
+                0 24px 60px rgba(15, 23, 42, 0.85),
+                0 0 40px rgba(8, 47, 73, 0.9);
+            padding: 1.4rem 1.3rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .card {
+                padding: 1.8rem 1.9rem 1.9rem;
+            }
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.15), transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.12), transparent 55%);
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .card-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        @media (min-width: 640px) {
+            .card-title {
+                font-size: 1.35rem;
+            }
+        }
+
+        .title-glow {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.9);
+        }
+
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.9));
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-top: 0.3rem;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 0.9rem;
+            margin-top: 0.8rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .field-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.15rem;
+        }
+
+        .input,
+        .select {
+            width: 100%;
+            border-radius: 0.9rem;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            background: rgba(15, 23, 42, 0.92);
+            color: var(--text-main);
+            padding: 0.55rem 0.8rem;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), transform 0.1s ease;
+        }
+
+        .input:focus,
+        .select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5), var(--shadow-neon);
+            background: rgba(15, 23, 42, 1);
+            transform: translateY(-1px);
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.1rem;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.4), rgba(15, 23, 42, 0.95));
+            color: var(--text-main);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition:
+                transform var(--transition-fast),
+                box-shadow var(--transition-fast),
+                border-color var(--transition-fast),
+                background var(--transition-fast),
+                opacity var(--transition-fast);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+        }
+
+        .btn span.icon {
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow:
+                0 0 22px rgba(56, 189, 248, 0.9),
+                0 0 40px rgba(37, 99, 235, 0.7);
+            border-color: var(--accent);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+        }
+
+        .btn-secondary {
+            background: rgba(15, 23, 42, 0.95);
+            border-color: rgba(148, 163, 184, 0.7);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 0 18px rgba(148, 163, 184, 0.7);
+        }
+
+        .btn-next {
+            width: 100%;
+            justify-content: center;
+            margin-top: 1.1rem;
+            border-radius: 999px;
+        }
+
+        .btn-next--active {
+            border-color: var(--accent);
+            background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.45), rgba(15, 23, 42, 0.98));
+            box-shadow: var(--shadow-neon);
+            color: #e0faff;
+        }
+
+        .btn-next--disabled {
+            opacity: 0.4;
+            cursor: default;
+            box-shadow: none;
+            background: rgba(30, 64, 175, 0.45);
+            border-color: rgba(55, 65, 81, 0.9);
+        }
+
+        .btn-next--disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn[disabled] {
+            pointer-events: none;
+        }
+
+        .disclaimer {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-top: 0.6rem;
+            line-height: 1.45;
+        }
+
+        .disclaimer strong {
+            color: var(--accent);
+        }
+
+        .disclaimer-list {
+            margin: 0.4rem 0 0.2rem;
+            padding-left: 1.1rem;
+        }
+
+        .disclaimer-list li {
+            margin-bottom: 0.12rem;
+        }
+
+        .disclaimer-alert {
+            margin-top: 0.8rem;
+            padding: 0.55rem 0.7rem;
+            border-radius: 0.9rem;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(239, 68, 68, 0.65);
+            color: #fecaca;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+        }
+
+        .disclaimer-alert-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            align-items: flex-start;
+            margin-bottom: 0.7rem;
+        }
+
+        .quiz-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.18rem;
+        }
+
+        .quiz-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-top: 0.2rem;
+        }
+
+        .chip {
+            font-size: 0.68rem;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .chip-accent {
+            border-color: rgba(56, 189, 248, 0.7);
+            color: var(--accent);
+            background: rgba(8, 47, 73, 0.9);
+        }
+
+        .timer-pill {
+            padding: 0.26rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.7);
+            background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.35), rgba(15, 23, 42, 0.95));
+            font-size: 0.86rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            box-shadow: var(--shadow-neon);
+        }
+
+        .timer-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #22c55e;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+        }
+
+        .timer-label {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .progress-rail {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(30, 64, 175, 0.7);
+            overflow: hidden;
+            margin: 0.6rem 0 0.85rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #22d3ee, #38bdf8, #a855f7);
+            box-shadow: var(--shadow-neon);
+            transition: width 0.2s linear;
+        }
+
+        .question-text {
+            font-size: 0.96rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        @media (min-width: 640px) {
+            .question-text {
+                font-size: 1rem;
+            }
+        }
+
+        .question-index {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .answer-option {
+            position: relative;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            border-radius: 0.9rem;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            background: radial-gradient(circle at 0% 0%, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.96));
+            color: var(--text-main);
+            padding: 0.55rem 0.7rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            transition:
+                border-color var(--transition-fast),
+                box-shadow var(--transition-fast),
+                background var(--transition-fast),
+                transform 0.1s ease;
+        }
+
+        .option-index {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-top: 0.07rem;
+        }
+
+        .option-label {
+            flex: 1;
+        }
+
+        .option-btn:hover {
+            border-color: rgba(56, 189, 248, 0.75);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .option-selected .option-btn {
+            border-color: rgba(56, 189, 248, 0.95);
+            background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.97));
+            box-shadow: var(--shadow-neon);
+        }
+
+        .option-selected::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            border: 1px solid rgba(56, 189, 248, 0.9);
+            opacity: 0.65;
+            pointer-events: none;
+        }
+
+        .numeric-input-wrap {
+            margin-top: 0.4rem;
+        }
+
+        .numeric-input {
+            width: 100%;
+            border-radius: 0.9rem;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            background: rgba(15, 23, 42, 0.98);
+            color: var(--text-main);
+            padding: 0.55rem 0.75rem;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), transform 0.1s ease;
+        }
+
+        .numeric-input:focus {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-neon);
+            transform: translateY(-1px);
+        }
+
+        .numeric-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.55rem;
+            margin-top: 0.9rem;
+        }
+
+        @media (min-width: 480px) {
+            .result-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .result-item {
+            padding: 0.55rem 0.7rem;
+            border-radius: 0.9rem;
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(148, 163, 184, 0.55);
+            font-size: 0.84rem;
+        }
+
+        .result-label {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .result-value {
+            font-weight: 600;
+        }
+
+        .result-score {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+        }
+
+        .result-note {
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .cheat-note {
+            margin-top: 0.4rem;
+            font-size: 0.8rem;
+            color: #fecaca;
+        }
+
+        .mini-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            border-radius: 999px;
+            padding: 0.18rem 0.55rem;
+            border: 1px solid rgba(56, 189, 248, 0.7);
+            font-size: 0.72rem;
+            margin-top: 0.15rem;
+        }
+
+        .mini-pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .muted {
+            color: var(--text-muted);
+        }
+
+        .brand-line {
+            margin-top: 0.45rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container" x-data="quizApp()" x-init="initListeners()">
+        <!-- ЭКРАН 1: Ввод данных -->
+        <div class="card" x-show="view === 'start'" x-transition.opacity.duration.200ms>
+            <div class="card-inner">
+                <header class="card-header">
+                    <div class="card-title">
+                        <span class="title-glow"></span>
+                        Тест: «Тепловые двигатели. КПД тепловых двигателей»
+                    </div>
+                    <div class="card-subtitle">
+                        Учитель физики: <strong x-text="teacherName"></strong>
+                    </div>
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        10 класс · темы: тепловые двигатели, КПД η
+                    </div>
+                </header>
+
+                <div class="form-grid">
+                    <div>
+                        <div class="field-label">Фамилия, имя учащегося</div>
+                        <input class="input" type="text" x-model="studentName" placeholder="Введите ваши ФИ" />
+                    </div>
+
+                    <div class="form-grid form-grid-cols-2">
+                        <div>
+                            <div class="field-label">Класс</div>
+                            <select class="select" x-model="studentClass">
+                                <option value="">Выберите класс</option>
+                                <option>10Б</option>
+                                <option>10Г</option>
+                                <option>10Д</option>
+                            </select>
+                        </div>
+                        <div>
+                            <div class="field-label">Вариант</div>
+                            <select class="select" x-model="variant">
+                                <option value="">Выберите вариант</option>
+                                <option value="1">Вариант 1</option>
+                                <option value="2">Вариант 2</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="disclaimer">
+                    Перед началом теста вы перейдёте на экран с условиями прохождения и системой античитинга.
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn" @click="goToDisclaimer()">
+                        <span>Продолжить</span>
+                        <span class="icon">➜</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 2: Дисклеймер -->
+        <div class="card" x-show="view === 'disclaimer'" x-transition.opacity.duration.200ms>
+            <div class="card-inner">
+                <header class="card-header">
+                    <div class="card-title">
+                        <span class="title-glow"></span>
+                        Дисклеймер и правила прохождения
+                    </div>
+                    <div class="card-subtitle">
+                        Пожалуйста, внимательно прочитайте перед началом теста.
+                    </div>
+                </header>
+
+                <div class="disclaimer">
+                    <strong>Условия тестирования:</strong>
+                    <ul class="disclaimer-list">
+                        <li>Всего <strong>10 вопросов</strong>: 8 с выбором ответа и 2 с числовым ответом (без единиц).</li>
+                        <li>На каждый вопрос выделяется <strong>1,5 минуты</strong> (90 секунд).</li>
+                        <li>После ответа на вопрос нажмите кнопку «Далее». Вернуться к предыдущему вопросу <strong>нельзя</strong>.</li>
+                        <li>Правильные и неправильные ответы <strong>не показываются</strong> во время теста.</li>
+                    </ul>
+
+                    <div class="disclaimer-alert">
+                        <div class="disclaimer-alert-icon">⚠️</div>
+                        <div>
+                            <strong>Античитинг:</strong><br />
+                            При сворачивании вкладки/браузера или переключении на другое окно тест
+                            <strong>автоматически завершается</strong>. Это засчитывается как <strong>одна попытка</strong>.
+                        </div>
+                    </div>
+
+                    <div class="brand-line">
+                        Учащийся: <span x-text="studentName || '—'"></span>,
+                        класс: <span x-text="studentClass || '—'"></span>,
+                        вариант: <span x-text="variant || '—'"></span>
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn-secondary btn" @click="view = 'start'">
+                        <span class="icon">←</span>
+                        <span>Назад</span>
+                    </button>
+                    <button class="btn" @click="startQuiz()">
+                        <span>Начать тест</span>
+                        <span class="icon">▶</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 3: Вопросы -->
+        <div class="card" x-show="view === 'quiz'" x-transition.opacity.duration.200ms>
+            <div class="card-inner">
+                <div class="quiz-header">
+                    <div class="quiz-meta">
+                        <div class="card-subtitle">
+                            Учащийся: <strong x-text="studentName"></strong>
+                        </div>
+                        <div class="quiz-tags">
+                            <span class="chip">Класс: <span x-text="studentClass"></span></span>
+                            <span class="chip">Вариант: <span x-text="variant"></span></span>
+                            <span class="chip chip-accent">
+                                Вопрос <span x-text="currentIndex + 1"></span>/<span x-text="questions.length"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="timer-label">Оставшееся время</div>
+                        <div class="timer-pill">
+                            <span class="timer-dot"></span>
+                            <span x-text="formattedTime()"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-rail">
+                    <div class="progress-bar" :style="`width: ${(timeLeft / 90) * 100}%;`"></div>
+                </div>
+
+                <div>
+                    <div class="question-index">
+                        Вопрос <span x-text="currentIndex + 1"></span> из
+                        <span x-text="questions.length"></span>
+                    </div>
+                    <div class="question-text" x-text="currentQuestion().text"></div>
+
+                    <!-- Вариант с выбором ответа -->
+                    <template x-if="currentQuestion().type === 'mcq'">
+                        <div class="answers">
+                            <template x-for="(option, idx) in currentQuestion().options" :key="idx">
+                                <div class="answer-option" :class="selectedOption === idx ? 'option-selected' : ''">
+                                    <button class="option-btn" type="button" @click="selectOption(idx)">
+                                        <div class="option-index" x-text="String.fromCharCode(65 + idx) + ')'"></div>
+                                        <div class="option-label" x-text="option"></div>
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- Вариант с числовым ответом -->
+                    <template x-if="currentQuestion().type === 'numeric'">
+                        <div class="numeric-input-wrap">
+                            <input class="numeric-input" type="number" x-model="numericInput" @input="onNumericInput"
+                                placeholder="Введите ответ числом без единиц" />
+                            <div class="numeric-hint">
+                                Введите только число (например, <strong>35</strong> или <strong>10000</strong>).
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <button class="btn btn-next" :class="nextEnabled ? 'btn-next--active' : 'btn-next--disabled'"
+                    :disabled="!nextEnabled" @click="goToNextQuestion()">
+                    <span x-text="currentIndex === questions.length - 1 ? 'Завершить тест' : 'Далее'"></span>
+                    <span class="icon">➜</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 4: Результат -->
+        <div class="card" x-show="view === 'result'" x-transition.opacity.duration.200ms>
+            <div class="card-inner">
+                <header class="card-header">
+                    <div class="card-title">
+                        <span class="title-glow"></span>
+                        Результаты теста
+                    </div>
+                    <div class="card-subtitle">
+                        «Тепловые двигатели. КПД тепловых двигателей»
+                    </div>
+                </header>
+
+                <div class="result-grid">
+                    <div class="result-item">
+                        <div class="result-label">ФИ учащегося</div>
+                        <div class="result-value" x-text="studentName"></div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Класс</div>
+                        <div class="result-value" x-text="studentClass"></div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Вариант</div>
+                        <div class="result-value" x-text="variant"></div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Попытка</div>
+                        <div class="result-value" x-text="attempt"></div>
+                    </div>
+                </div>
+
+                <div class="result-item" style="margin-top:0.8rem;">
+                    <div class="result-label">Набранные баллы</div>
+                    <div class="result-score" x-text="score + ' / ' + questions.length"></div>
+                    <div class="mini-pill">
+                        <span class="mini-pill-dot"></span>
+                        <span>Каждый правильный ответ — 1 балл</span>
+                    </div>
+                </div>
+
+                <div class="result-note">
+                    Тест завершён. Правильные варианты ответов во время и после прохождения
+                    не отображаются согласно условиям тестирования.
+                </div>
+                <template x-if="cheatEnded">
+                    <div class="cheat-note">
+                        Тест был автоматически завершён из-за сворачивания вкладки/браузера.
+                        Попытка засчитана.
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function quizApp() {
+            return {
+                view: 'start',
+                teacherName: 'Кунгозин Даулет Багдашұлы',
+                studentName: '',
+                studentClass: '',
+                variant: '',
+                attempt: 1,
+
+                // Списки вопросов
+                questionsVariant1: [
+                    {
+                        type: 'mcq',
+                        text: '1. Что называют тепловым двигателем?',
+                        options: [
+                            'Устройство, в котором внутренняя энергия тела уменьшается без совершения работы',
+                            'Устройство, в котором часть полученной теплоты превращается в механическую работу',
+                            'Любой прибор, нагревающий тело',
+                            'Любой двигатель, работающий от электричества'
+                        ],
+                        correct: 1
+                    },
+                    {
+                        type: 'mcq',
+                        text: '2. Какой из перечисленных циклов является основой работы большинства тепловых двигателей?',
+                        options: [
+                            'Цикл Карно',
+                            'Цикл Джоуля–Ленца',
+                            'Цикл Ома',
+                            'Цикл Фарадея'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        type: 'mcq',
+                        text: '3. Формула для расчёта КПД η теплового двигателя через работу A и количество теплоты Q₁ от нагревателя:',
+                        options: [
+                            'η = Q₁ / A',
+                            'η = A · Q₁',
+                            'η = A / Q₁',
+                            'η = A − Q₁'
+                        ],
+                        correct: 2
+                    },
+                    {
+                        type: 'mcq',
+                        text: '4. Как выражается КПД η через количества теплоты Q₁ (от нагревателя) и Q₂ (отданное холодильнику)?',
+                        options: [
+                            'η = Q₂ / Q₁',
+                            'η = (Q₁ − Q₂) / Q₁',
+                            'η = (Q₁ + Q₂) / Q₁',
+                            'η = Q₁ / (Q₁ − Q₂)'
+                        ],
+                        correct: 1
+                    },
+                    {
+                        type: 'mcq',
+                        text: '5. В чём измеряется КПД η теплового двигателя?',
+                        options: [
+                            'В джоулях',
+                            'В ньютонах',
+                            'В процентах или в долях единицы',
+                            'В метрах в секунду'
+                        ],
+                        correct: 2
+                    },
+                    {
+                        type: 'mcq',
+                        text: '6. Почему КПД реального теплового двигателя всегда меньше 100 %?',
+                        options: [
+                            'Потому что часть энергии теряется на нагревание окружающих тел, трение и другие необратимые процессы',
+                            'Потому что нарушается закон сохранения энергии',
+                            'Потому что двигатель не получает тепло от нагревателя',
+                            'Потому что холодильник всегда отсутствует'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        type: 'mcq',
+                        text: '7. Как влияет увеличение температуры нагревателя (при постоянной температуре холодильника) на максимальный возможный КПД?',
+                        options: [
+                            'КПД уменьшается',
+                            'КПД не изменяется',
+                            'КПД увеличивается',
+                            'КПД становится равным нулю'
+                        ],
+                        correct: 2
+                    },
+                    {
+                        type: 'mcq',
+                        text: '8. Какую роль выполняет холодильник в тепловом двигателе?',
+                        options: [
+                            'Поставляет теплоту двигателю',
+                            'Преобразует всю теплоту в работу',
+                            'Отводит часть теплоты, не превращённой в работу',
+                            'Ускоряет движение поршня'
+                        ],
+                        correct: 2
+                    },
+                    {
+                        type: 'numeric',
+                        text: '9. Тепловой двигатель получает от нагревателя количество теплоты Q₁ = 6000 Дж и отдаёт холодильнику Q₂ = 4500 Дж. Определите КПД η двигателя в процентах. Ответ запишите числом без знака процента.',
+                        correctValue: 25
+                    },
+                    {
+                        type: 'numeric',
+                        text: '10. Тепловой двигатель совершает полезную работу A = 3000 Дж при КПД η = 30 %. Определите количество теплоты Q₁ (в джоулях), полученное от нагревателя. Ответ запишите числом без единиц.',
+                        correctValue: 10000
+                    }
+                ],
+
+                questionsVariant2: [
+                    {
+                        type: 'mcq',
+                        text: '1. Какая физическая величина характеризует «полезность» работы теплового двигателя?',
+                        options: [
+                            'Температура',
+                            'Мощность',
+                            'КПД η',
+                            'Сила'
+                        ],
+                        correct: 2
+                    },
+                    {
+                        type: 'mcq',
+                        text: '2. Как записывается КПД η теплового двигателя в процентах через работу A и количество теплоты Q₁?',
+                        options: [
+                            'η = (A / Q₁) · 100 %',
+                            'η = (Q₁ / A) · 100 %',
+                            'η = (A · Q₁) · 100 %',
+                            'η = (A − Q₁) · 100 %'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        type: 'mcq',
+                        text: '3. Какой из указанных двигателей является примером теплового двигателя?',
+                        options: [
+                            'Электродвигатель постоянного тока',
+                            'Двигатель внутреннего сгорания автомобиля',
+                            'Электрический чайник',
+                            'Трансформатор'
+                        ],
+                        correct: 1
+                    },
+                    {
+                        type: 'mcq',
+                        text: '4. Почему невозможно создать тепловой двигатель с КПД η = 100 %?',
+                        options: [
+                            'Потому что нельзя передать теплоту от нагревателя к рабочему телу',
+                            'Потому что часть тепла обязана передаваться холодильнику, и существуют необратимые потери',
+                            'Потому что закон сохранения импульса запрещает это',
+                            'Потому что температура нагревателя всегда равна температуре холодильника'
+                        ],
+                        correct: 1
+                    },
+                    {
+                        type: 'mcq',
+                        text: '5. Какая формула связывает КПД η с количествами теплоты Q₁ и Q₂ в процентах?',
+                        options: [
+                            'η = (Q₂ / Q₁) · 100 %',
+                            'η = (Q₁ − Q₂) · 100 %',
+                            'η = ((Q₁ − Q₂) / Q₁) · 100 %',
+                            'η = (Q₁ / (Q₁ + Q₂)) · 100 %'
+                        ],
+                        correct: 2
+                    },
+                    {
+                        type: 'mcq',
+                        text: '6. Как уменьшение температуры холодильника (при постоянной температуре нагревателя) влияет на максимальный КПД?',
+                        options: [
+                            'КПД уменьшается',
+                            'КПД увеличивается',
+                            'КПД не изменяется',
+                            'КПД становится равным нулю'
+                        ],
+                        correct: 1
+                    },
+                    {
+                        type: 'mcq',
+                        text: '7. Какой из процессов обязательно присутствует в цикле работы теплового двигателя?',
+                        options: [
+                            'Только изохорный процесс',
+                            'Только изотермический процесс',
+                            'Только адиабатный процесс',
+                            'Получение теплоты от нагревателя и отдача её части холодильнику'
+                        ],
+                        correct: 3
+                    },
+                    {
+                        type: 'mcq',
+                        text: '8. Что происходит с количеством теплоты Q₂, передаваемым холодильнику?',
+                        options: [
+                            'Полностью превращается в работу',
+                            'Полностью исчезает без следа',
+                            'Отводится в окружающую среду',
+                            'Возвращается к нагревателю без потерь'
+                        ],
+                        correct: 2
+                    },
+                    {
+                        type: 'numeric',
+                        text: '9. Тепловой двигатель получает от нагревателя Q₁ = 5000 Дж и отдаёт холодильнику Q₂ = 3500 Дж. Определите КПД η двигателя в процентах. Ответ запишите числом без знака процента.',
+                        correctValue: 30
+                    },
+                    {
+                        type: 'numeric',
+                        text: '10. Тепловой двигатель совершает полезную работу A = 4000 Дж при КПД η = 40 %. Определите количество теплоты Q₁ (в джоулях), полученное от нагревателя. Ответ запишите числом без единиц.',
+                        correctValue: 10000
+                    }
+                ],
+
+                // Текущее состояние теста
+                questions: [],
+                currentIndex: 0,
+                selectedOption: null,
+                numericInput: '',
+                score: 0,
+                timeLeft: 90,
+                timerId: null,
+                finished: false,
+                cheatEnded: false,
+                nextEnabled: false,
+
+                initListeners() {
+    const self = this;
+    let blurTimeout = null;
+
+    // Реальный уход из вкладки
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden && self.view === 'quiz' && !self.finished) {
+            // ждём 1500 мс — если вкладка не вернулась, античитинг
+            blurTimeout = setTimeout(() => {
+                self.handleCheat();
+            }, 1500);
+        } else {
+            // вкладка вернулась — отменяем ложный триггер
+            clearTimeout(blurTimeout);
+        }
+    });
+
+    // Защита от ложных blur (мобильная клавиатура, UI переходы)
+    window.addEventListener("blur", function () {
+        if (self.view !== 'quiz' || self.finished) return;
+
+        // опять же задержка в 1500 мс для подтверждения
+        blurTimeout = setTimeout(() => {
+            if (document.hidden) {
+                self.handleCheat();
+            }
+        }, 1500);
+    });
+
+    window.addEventListener("focus", function () {
+        clearTimeout(blurTimeout);
+    });
+},
+
+handleCheat() {
+    if (this.view === 'quiz' && !this.finished) {
+        this.cheatEnded = true;
+        this.finishQuiz();
+    }
+},
+
+
+                goToDisclaimer() {
+                    if (!this.studentName.trim() || !this.studentClass || !this.variant) {
+                        alert('Пожалуйста, заполните ФИ, класс и вариант.');
+                        return;
+                    }
+                    this.view = 'disclaimer';
+                },
+
+                startQuiz() {
+                    // Подготовка вопросов выбранного варианта
+                    this.questions = (this.variant === '1')
+                        ? this.questionsVariant1
+                        : this.questionsVariant2;
+
+                    this.currentIndex = 0;
+                    this.score = 0;
+                    this.finished = false;
+                    this.cheatEnded = false;
+                    this.nextEnabled = false;
+                    this.selectedOption = null;
+                    this.numericInput = '';
+                    this.view = 'quiz';
+                    this.startTimer();
+                },
+
+                startTimer() {
+                    if (this.timerId) {
+                        clearInterval(this.timerId);
+                    }
+                    this.timeLeft = 90; // 1,5 минуты
+                    const self = this;
+                    this.timerId = setInterval(function () {
+                        if (self.timeLeft > 0) {
+                            self.timeLeft--;
+                        } else {
+                            // время вышло — переходим к следующему вопросу
+                            self.handleTimeout();
+                        }
+                    }, 1000);
+                },
+
+                handleTimeout() {
+                    // При истечении времени — автоматически перейти к следующему вопросу
+                    this.checkAnswer(); // если успели выбрать/ввести — засчитываем
+                    if (this.currentIndex < this.questions.length - 1) {
+                        this.currentIndex++;
+                        this.resetQuestionState();
+                        this.startTimer();
+                    } else {
+                        this.finishQuiz();
+                    }
+                },
+
+                resetQuestionState() {
+                    this.selectedOption = null;
+                    this.numericInput = '';
+                    this.nextEnabled = false;
+                },
+
+                currentQuestion() {
+                    return this.questions[this.currentIndex] || {};
+                },
+
+                selectOption(idx) {
+                    if (this.currentQuestion().type !== 'mcq') return;
+                    this.selectedOption = idx;
+                    this.nextEnabled = true;
+                },
+
+                onNumericInput() {
+                    const value = (this.numericInput ?? '').toString().trim();
+                    this.nextEnabled = value !== '';
+                },
+
+                formattedTime() {
+                    const m = Math.floor(this.timeLeft / 60);
+                    const s = this.timeLeft % 60;
+                    return m + ':' + String(s).padStart(2, '0');
+                },
+
+                goToNextQuestion() {
+                    // Нажатие "Далее" / "Завершить тест"
+                    this.checkAnswer();
+                    if (this.currentIndex < this.questions.length - 1) {
+                        this.currentIndex++;
+                        this.resetQuestionState();
+                        this.startTimer();
+                    } else {
+                        this.finishQuiz();
+                    }
+                },
+
+                checkAnswer() {
+                    const q = this.currentQuestion();
+                    if (!q) return;
+
+                    if (q.type === 'mcq') {
+                        if (this.selectedOption === q.correct) {
+                            this.score++;
+                        }
+                    } else if (q.type === 'numeric') {
+                        const str = (this.numericInput ?? '').toString().replace(',', '.').trim();
+                        if (str === '') return;
+                        const val = parseFloat(str);
+                        if (!isNaN(val)) {
+                            if (Math.abs(val - q.correctValue) < 0.01) {
+                                this.score++;
+                            }
+                        }
+                    }
+                },
+
+                finishQuiz() {
+                    this.finished = true;
+                    this.view = 'result';
+                    if (this.timerId) {
+                        clearInterval(this.timerId);
+                    }
+                }
+            };
+        }
+    </script>
+</body>
+
+</html>
